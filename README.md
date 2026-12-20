@@ -32,11 +32,25 @@ A product search application built using Spring Boot, MongoDB and React.
 
 ## Database Setup
 
-Create/use the MongoDB database:
 
-`codewalnut_catalog`
+## Database Setup
 
-The application expects a `products` collection populated with the supplied catalog seed data.
+Make sure MongoDB is running locally on port 27017.
+
+Run the seed script from the project root:
+
+```bash
+mongosh "mongodb://localhost:27017" --file backend/scripts/seed.js
+```
+
+The script creates the `codewalnut_catalog` database and populates the `products` collection with:
+
+- 7 fixed fixture products
+- 50,000 generated products
+- 50,007 documents in total
+
+The seed script stops if the collection already contains documents to prevent accidental duplicate inserts.
+
 
 ## Run the Backend
 
